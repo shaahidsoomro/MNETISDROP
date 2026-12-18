@@ -1,0 +1,1152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MentisDrop | by MENTISERA</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --primary: #0f172a;
+      --primary-hover: #1e293b;
+      --bg: #f8fafc;
+      --surface: #ffffff;
+      --border: #e2e8f0;
+      --text: #0f172a;
+      --muted: #475569;
+      --muted-light: #64748b;
+      --active-bg: #dcfce7;
+      --active-fg: #166534;
+      --expired-bg: #f1f5f9;
+      --expired-fg: #475569;
+      --danger-bg: #fef2f2;
+      --danger-fg: #991b1b;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Inter', Arial, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+      font-size: 14px;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .container { max-width: 1280px; margin: 0 auto; padding: 0 24px; }
+
+    header { background: var(--surface); border-bottom: 1px solid var(--border); }
+
+    .header-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+      padding: 18px 0;
+      flex-wrap: wrap;
+    }
+
+    .brand-block h1 { font-size: 20px; font-weight: 700; letter-spacing: -0.02em; color: var(--primary); }
+    .brand-block p { font-size: 13px; color: var(--muted); margin-top: 2px; }
+
+    .header-actions { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+
+    button {
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 500;
+      cursor: pointer;
+      border-radius: 6px;
+      padding: 8px 14px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      transition: background-color 0.15s ease;
+      white-space: nowrap;
+    }
+    button:hover:not(:disabled) { background: #f1f5f9; }
+    button:disabled { opacity: 0.5; cursor: not-allowed; }
+    .btn-primary { background: var(--primary); color: #ffffff; border-color: var(--primary); }
+    .btn-primary:hover:not(:disabled) { background: var(--primary-hover); }
+    .btn-sm { padding: 5px 10px; font-size: 12px; }
+    .btn-danger { color: var(--danger-fg); border-color: #fecaca; background: var(--surface); }
+    .btn-danger:hover:not(:disabled) { background: var(--danger-bg); }
+
+    main { padding: 24px 0 48px; }
+
+    .summary-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 16px;
+      margin-bottom: 24px;
+    }
+    @media (max-width: 900px) { .summary-grid { grid-template-columns: repeat(2, 1fr); } }
+
+    .stat-card { background: var(--surface); border: 1px solid var(--border); border-radius: 8px; padding: 16px 20px; }
+    .stat-label { font-size: 12px; font-weight: 500; color: var(--muted); }
+    .stat-value { font-size: 26px; font-weight: 700; color: var(--primary); margin-top: 4px; font-variant-numeric: tabular-nums; }
+    .stat-sub { font-size: 12px; color: var(--muted-light); margin-top: 2px; font-variant-numeric: tabular-nums; }
+
+    .workspace-grid { display: grid; grid-template-columns: 370px 1fr; gap: 24px; align-items: start; }
+    @media (max-width: 1024px) { .workspace-grid { grid-template-columns: 1fr; } }
+
+    .panel { background: var(--surface); border: 1px solid var(--border); border-radius: 8px; padding: 20px; }
+    .panel-title { font-size: 15px; font-weight: 600; color: var(--primary); margin-bottom: 4px; }
+    .panel-subtitle { font-size: 12px; color: var(--muted); margin-bottom: 16px; }
+
+    label.field-label {
+      display: flex;
+      justify-content: space-between;
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--text);
+      margin-bottom: 6px;
+      margin-top: 12px;
+    }
+
+    textarea, input[type="text"], input[type="password"], select {
+      width: 100%;
+      padding: 8px 12px;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      font-family: inherit;
+      font-size: 13px;
+      color: var(--text);
+      background: var(--bg);
+    }
+
+    textarea { min-height: 190px; line-height: 1.5; resize: vertical; }
+    textarea:focus, input:focus, select:focus { outline: 2px solid var(--primary); outline-offset: -1px; background: var(--surface); }
+
+    .checkbox-row { display: flex; align-items: flex-start; gap: 8px; margin: 14px 0 18px; font-size: 12px; color: var(--muted); }
+    .checkbox-row input { margin-top: 2px; width: auto; }
+
+    .toolbar { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; justify-content: space-between; margin-bottom: 16px; }
+    .toolbar-left { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; flex: 1; }
+    .toolbar-left input[type="text"] { min-width: 190px; flex: 1; max-width: 260px; background: var(--surface); }
+    .toolbar-left select { width: auto; background: var(--surface); }
+
+    .filter-tabs { display: inline-flex; border: 1px solid var(--border); border-radius: 6px; overflow: hidden; }
+    .filter-tabs button { border: none; border-radius: 0; padding: 7px 12px; font-size: 12px; background: var(--surface); color: var(--muted); }
+    .filter-tabs button.active { background: var(--primary); color: #ffffff; }
+
+    .batch-strip {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 12px 14px;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      margin-bottom: 16px;
+      font-size: 12px;
+    }
+
+    .batch-meta { display: flex; flex-wrap: wrap; gap: 14px; align-items: center; }
+    .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; font-variant-numeric: tabular-nums; }
+
+    .table-wrap { overflow-x: auto; border: 1px solid var(--border); border-radius: 6px; }
+    table { width: 100%; border-collapse: collapse; font-size: 13px; text-align: left; }
+    thead th { background: var(--bg); color: var(--muted); font-weight: 600; font-size: 12px; padding: 10px 12px; border-bottom: 1px solid var(--border); white-space: nowrap; }
+    tbody td { padding: 10px 12px; border-bottom: 1px solid var(--border); vertical-align: middle; }
+    tbody tr:last-child td { border-bottom: none; }
+    tbody tr:hover { background: #f8fafc; }
+
+    .num-col { text-align: right; font-variant-numeric: tabular-nums; }
+    .badge { display: inline-block; padding: 2px 8px; border-radius: 4px; font-size: 11px; font-weight: 600; text-transform: lowercase; }
+    .badge-active { background: var(--active-bg); color: var(--active-fg); }
+    .badge-expired { background: var(--expired-bg); color: var(--expired-fg); }
+    .row-actions { display: flex; gap: 6px; flex-wrap: nowrap; }
+    .empty-state { text-align: center; padding: 40px 20px; color: var(--muted); font-size: 13px; }
+
+    .toast {
+      position: fixed; bottom: 24px; right: 24px;
+      background: var(--primary); color: #ffffff;
+      padding: 10px 16px; border-radius: 6px; font-size: 13px; font-weight: 500; z-index: 70; display: none; max-width: 420px;
+    }
+    .toast.error { background: #991b1b; }
+
+    .drawer-backdrop { position: fixed; inset: 0; background: rgba(15, 23, 42, 0.45); display: none; justify-content: flex-end; z-index: 50; }
+    .drawer-backdrop.open { display: flex; }
+    .drawer { width: 100%; max-width: 680px; height: 100%; background: var(--surface); border-left: 1px solid var(--border); display: flex; flex-direction: column; }
+    .drawer-header { padding: 18px 24px; border-bottom: 1px solid var(--border); display: flex; justify-content: space-between; align-items: flex-start; gap: 16px; }
+    .drawer-body { padding: 20px 24px; overflow-y: auto; flex: 1; }
+
+    .email-item { border: 1px solid var(--border); border-radius: 6px; padding: 16px; margin-bottom: 16px; background: var(--surface); }
+    .email-subject { font-size: 15px; font-weight: 600; color: var(--primary); margin-bottom: 6px; }
+    .email-meta { font-size: 12px; color: var(--muted); margin-bottom: 12px; padding-bottom: 10px; border-bottom: 1px solid var(--border); }
+    .otp-banner {
+      display: flex; align-items: center; justify-content: space-between; gap: 12px;
+      background: var(--active-bg); color: var(--active-fg); padding: 8px 12px; border-radius: 6px; margin-bottom: 12px; font-size: 12px;
+    }
+    .email-content { font-size: 13px; color: var(--text); white-space: pre-wrap; word-break: break-word; line-height: 1.6; }
+    .email-html-frame { width: 100%; min-height: 220px; border: 1px solid var(--border); border-radius: 4px; background: #fff; }
+    .attachment-list { margin-top: 12px; padding-top: 10px; border-top: 1px solid var(--border); font-size: 12px; color: var(--muted); }
+    .reply-box { margin-top: 12px; padding-top: 12px; border-top: 1px solid var(--border); display: none; }
+    .reply-box.open { display: block; }
+
+    .auth-gate {
+      max-width: 400px; margin: 72px auto; background: var(--surface); border: 1px solid var(--border);
+      border-radius: 8px; padding: 28px; display: none;
+    }
+
+    .modal-backdrop { position: fixed; inset: 0; background: rgba(15, 23, 42, 0.45); display: none; align-items: center; justify-content: center; z-index: 60; padding: 16px; }
+    .modal-backdrop.open { display: flex; }
+    .modal { width: 100%; max-width: 480px; background: var(--surface); border: 1px solid var(--border); border-radius: 8px; padding: 20px; }
+
+    footer { border-top: 1px solid var(--border); background: var(--surface); padding: 18px 0; text-align: center; font-size: 12px; color: var(--muted); }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container header-inner">
+      <div class="brand-block">
+        <h1>MentisDrop | by MENTISERA</h1>
+        <p>Temporary named email aliases. Zero inbox clutter.</p>
+      </div>
+      <div class="header-actions" id="headerActions">
+        <button id="btnPoolModal" type="button">Base Accounts Pool</button>
+        <button id="btnWebhookModal" type="button">Webhook Alerts</button>
+        <button id="btnArchiveModal" type="button">Archive (<span id="hdrArchiveCount">0</span>)</button>
+        <button id="btnRunRouter" type="button">Run Inbox Router</button>
+        <button id="btnCleanup" type="button">Archive Expired (7d+)</button>
+        <button id="btnRefresh" class="btn-primary" type="button">Refresh Data</button>
+      </div>
+    </div>
+  </header>
+
+  <div class="auth-gate" id="authGate">
+    <div class="panel-title">Operator Authentication</div>
+    <div class="panel-subtitle">Enter your MENTISERA operator passcode to unlock MentisDrop.</div>
+    <form id="loginForm">
+      <label class="field-label" for="passcodeInput"><span>Operator Passcode</span></label>
+      <input type="password" id="passcodeInput" required />
+      <button type="submit" class="btn-primary" style="width:100%; margin-top:14px;">Unlock Console</button>
+    </form>
+  </div>
+
+  <main class="container" id="mainApp">
+    <section class="summary-grid" aria-label="Summary metrics">
+      <div class="stat-card">
+        <div class="stat-label">Active Aliases</div>
+        <div class="stat-value" id="statActiveAliases">0</div>
+        <div class="stat-sub" id="statDotPool">0 / 256 dot combinations used</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">Active Batches</div>
+        <div class="stat-value" id="statActiveBatches">0</div>
+        <div class="stat-sub">24-hour active window</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">Total Emails Received</div>
+        <div class="stat-value" id="statTotalReceived">0</div>
+        <div class="stat-sub">Archived into MentisDrop labels</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">Blocked Post-Expiry Emails</div>
+        <div class="stat-value" id="statTotalBlocked">0</div>
+        <div class="stat-sub">Moved directly to Trash</div>
+      </div>
+    </section>
+
+    <section class="workspace-grid">
+      <div class="panel">
+        <div class="panel-title">Create Alias Batch</div>
+        <div class="panel-subtitle">
+          Paste up to 50 names (optionally "Name | Note"). Duplicates auto-disambiguate labels.
+        </div>
+
+        <form id="batchForm">
+          <label class="field-label" for="namesInput">
+            <span>Recipient Names</span>
+            <span class="mono" id="lineCounter">0 / 50</span>
+          </label>
+          <textarea id="namesInput" placeholder="Shahid Hussain | Speaker&#10;Zahid Hussain | Vendor&#10;Ali Khan"></textarea>
+
+          <label class="field-label" for="batchNotesInput">
+            <span>Default Batch Note (Optional, for Mail Merge & CSV)</span>
+          </label>
+          <input type="text" id="batchNotesInput" placeholder="e.g. Summit Cohort B" />
+
+          <label class="field-label"><span>Active Window (TTL)</span></label>
+          <div class="filter-tabs" id="ttlTabs" role="group" aria-label="Batch TTL preset" style="margin-bottom:4px;">
+            <button type="button" data-ttl="1">1h</button>
+            <button type="button" class="active" data-ttl="24">24h</button>
+            <button type="button" data-ttl="72">72h</button>
+            <button type="button" data-ttl="168">7d</button>
+          </div>
+
+          <label class="checkbox-row">
+            <input type="checkbox" id="plusFallback" />
+            <span>
+              Enable plus-addressing fallback if all dot combinations in the account pool are currently occupied.
+            </span>
+          </label>
+
+          <button id="btnCreateBatch" class="btn-primary" type="submit" style="width: 100%;">
+            Generate Batch
+          </button>
+        </form>
+      </div>
+
+      <div class="panel">
+        <div class="toolbar">
+          <div class="toolbar-left">
+            <input type="text" id="searchInput" placeholder="Search Name, Alias, BatchId, Notes..." />
+            <div class="filter-tabs" role="group" aria-label="Status filter">
+              <button type="button" class="active" data-status="all">All</button>
+              <button type="button" data-status="active">Active</button>
+              <button type="button" data-status="expired">Expired</button>
+            </div>
+            <select id="batchSelect" aria-label="Select batch">
+              <option value="all">All Batches</option>
+            </select>
+          </div>
+          <div class="row-actions">
+            <button type="button" id="btnMailMerge">Mail Merge</button>
+            <button type="button" id="btnCopyAll">Copy All</button>
+            <button type="button" id="btnExportCsv">Export CSV</button>
+          </div>
+        </div>
+
+        <div class="batch-strip" id="batchCountdownStrip" style="display: none;">
+          <div class="batch-meta">
+            <span><strong>Selected Batch:</strong> <span class="mono" id="selectedBatchLabel">-</span></span>
+            <span><strong>Aliases:</strong> <span class="mono" id="selectedBatchCount">0</span></span>
+            <span><strong>Window Remaining:</strong> <span class="mono" id="selectedBatchTimer">-</span></span>
+            <span id="selectedBatchBadge" class="badge badge-active">active</span>
+          </div>
+          <div class="row-actions">
+            <button type="button" class="btn-sm" id="btnExtendBatch">Extend +24h</button>
+            <button type="button" class="btn-sm btn-danger" id="btnExpireBatch">Expire Batch</button>
+          </div>
+        </div>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Name & Notes</th>
+                <th>Alias</th>
+                <th>BatchId</th>
+                <th>Status</th>
+                <th>ExpiresAt</th>
+                <th class="num-col">Emails</th>
+                <th class="num-col">Trashed</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody id="aliasTableBody">
+              <tr><td colspan="8" class="empty-state">Loading MentisDrop records...</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>www.mentisera.pk | hello@mentisera.pk</footer>
+
+  <!-- Email Reader Drawer -->
+  <div class="drawer-backdrop" id="readerBackdrop" role="dialog" aria-modal="true" aria-labelledby="drawerTitle">
+    <div class="drawer">
+      <div class="drawer-header">
+        <div>
+          <div class="panel-title" id="drawerTitle">Named Inbox</div>
+          <div class="mono" style="font-size: 12px; color: var(--muted);" id="drawerSubtitle">-</div>
+        </div>
+        <button type="button" id="btnCloseDrawer">Close</button>
+      </div>
+      <div class="drawer-body" id="drawerBody">
+        <div class="empty-state">Loading emails...</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Base Accounts Pool Modal -->
+  <div class="modal-backdrop" id="poolBackdrop" role="dialog" aria-modal="true">
+    <div class="modal">
+      <div class="panel-title">Base Gmail Accounts Pool</div>
+      <div class="panel-subtitle">
+        Add multiple @gmail.com accounts (one per line) to multiply dot-trick capacity. Forward secondary accounts to your primary inbox so routeToNamedInboxes() processes everything in one scan.
+      </div>
+      <textarea id="poolAccountsInput" style="min-height: 120px;"></textarea>
+      <div style="display:flex; justify-content:flex-end; gap:8px; margin-top:14px;">
+        <button type="button" id="btnClosePool">Cancel</button>
+        <button type="button" class="btn-primary" id="btnSavePool">Save Pool</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Webhook Alerts Modal -->
+  <div class="modal-backdrop" id="webhookBackdrop" role="dialog" aria-modal="true">
+    <div class="modal">
+      <div class="panel-title">Telegram &amp; Slack Webhook Alerts</div>
+      <div class="panel-subtitle">
+        Receive instant notifications (with detected OTP codes) when routeToNamedInboxes() processes incoming messages.
+      </div>
+      <label class="checkbox-row" style="margin-top:8px;">
+        <input type="checkbox" id="whEnabled" />
+        <span>Enable real-time webhook notifications</span>
+      </label>
+      <label class="field-label" for="whProvider"><span>Provider</span></label>
+      <select id="whProvider">
+        <option value="slack">Slack Incoming Webhook</option>
+        <option value="telegram">Telegram Bot API</option>
+      </select>
+      <div id="whSlackFields">
+        <label class="field-label" for="whSlackUrl"><span>Slack Webhook URL</span></label>
+        <input type="text" id="whSlackUrl" placeholder="https://hooks.slack.com/services/..." />
+      </div>
+      <div id="whTelegramFields" style="display:none;">
+        <label class="field-label" for="whTgToken"><span>Telegram Bot Token</span></label>
+        <input type="text" id="whTgToken" placeholder="123456:ABC-DEF..." />
+        <label class="field-label" for="whTgChat"><span>Telegram Chat ID</span></label>
+        <input type="text" id="whTgChat" placeholder="-1001234567890" />
+      </div>
+      <label class="checkbox-row" style="margin-bottom:6px;">
+        <input type="checkbox" id="whAlertRouted" checked />
+        <span>Alert when active emails are archived to MentisDrop/&lt;Name&gt;</span>
+      </label>
+      <label class="checkbox-row" style="margin-top:4px;">
+        <input type="checkbox" id="whAlertBlocked" />
+        <span>Alert when post-expiry emails are blocked to Trash</span>
+      </label>
+      <div style="display:flex; justify-content:space-between; gap:8px; margin-top:16px;">
+        <button type="button" id="btnTestWebhook">Send Test Alert</button>
+        <div style="display:flex; gap:8px;">
+          <button type="button" id="btnCloseWebhook">Cancel</button>
+          <button type="button" class="btn-primary" id="btnSaveWebhook">Save Alerts</button>
+        </div>
+      </div>
+
+      <div style="margin-top:16px; padding-top:14px; border-top:1px solid var(--border);">
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
+          <strong style="font-size:12px;">Recent Webhook Delivery Log</strong>
+          <button type="button" class="btn-sm" id="btnRetryWebhooks">Retry Failed</button>
+        </div>
+        <div id="webhookLogList" style="max-height:150px; overflow-y:auto; font-size:11px; color:var(--muted);">No webhook deliveries recorded yet.</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Mail Merge Formatter Modal -->
+  <div class="modal-backdrop" id="mergeBackdrop" role="dialog" aria-modal="true">
+    <div class="modal" style="max-width:640px;">
+      <div class="panel-title">Mail-Merge Message Generator</div>
+      <div class="panel-subtitle">Placeholders: {Name}, {Alias}, {BatchId}, {ExpiresAt}, {Notes}</div>
+      <textarea id="mergeTemplateInput" style="min-height:90px;">Hello {Name}, please use your temporary email {Alias} (valid until {ExpiresAt}) for {Notes}.</textarea>
+      <div style="margin-top:10px; max-height:220px; overflow-y:auto; border:1px solid var(--border); border-radius:6px; padding:10px; background:var(--bg); font-size:12px;" id="mergePreviewList"></div>
+      <div style="display:flex; justify-content:flex-end; gap:8px; margin-top:14px;">
+        <button type="button" id="btnCloseMerge">Close</button>
+        <button type="button" class="btn-primary" id="btnCopyMerge">Copy All Messages</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Archive Sheet Modal -->
+  <div class="modal-backdrop" id="archiveBackdrop" role="dialog" aria-modal="true">
+    <div class="modal" style="max-width:760px;">
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
+        <div>
+          <div class="panel-title">Archived Expired Records</div>
+          <div class="panel-subtitle" style="margin-bottom:0;">Preserved rows from the Archive sheet tab so historical email counts are never lost.</div>
+        </div>
+        <button type="button" id="btnCloseArchive">Close</button>
+      </div>
+      <div class="table-wrap" style="max-height:360px; overflow-y:auto;">
+        <table>
+          <thead><tr><th>Name</th><th>Alias</th><th>BatchId</th><th class="num-col">Emails</th><th class="num-col">Trashed</th><th>ArchivedAt</th></tr></thead>
+          <tbody id="archiveTableBody"><tr><td colspan="6" class="empty-state">Loading archive...</td></tr></tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    (function () {
+      var state = {
+        summary: { activeAliases: 0, activeBatches: 0, totalReceived: 0, totalBlocked: 0, archivedCount: 0, dotPoolUsed: 0, dotPoolTotal: 256 },
+        baseAccounts: [],
+        webhookConfig: { enabled: false, provider: 'slack', slackWebhookUrl: '', telegramBotToken: '', telegramChatId: '', alertOnRouted: true, alertOnBlocked: false },
+        webhookLogs: [],
+        batches: [],
+        records: [],
+        statusFilter: 'all',
+        batchFilter: 'all',
+        ttlHours: 24,
+        searchQuery: '',
+        sessionToken: localStorage.getItem('mentisdrop_session_token') || ''
+      };
+
+      var EXTERNAL_API_URL = window.MENTISDROP_API_URL || '';
+
+      function isAppsScriptEnv() {
+        return typeof google !== 'undefined' && google.script && google.script.run;
+      }
+
+      function callBackend(fnName, args, onSuccess, onError) {
+        if (isAppsScriptEnv()) {
+          var runner = google.script.run
+            .withSuccessHandler(onSuccess)
+            .withFailureHandler(function (err) {
+              onError(err && err.message ? err.message : String(err));
+            });
+          runner[fnName].apply(runner, args || []);
+          return;
+        }
+
+        if (!EXTERNAL_API_URL) {
+          onError('Apps Script runtime not detected and MENTISDROP_API_URL is not configured.');
+          return;
+        }
+
+        var isGet = fnName === 'getDashboardData' || fnName === 'getEmailsForAlias' || fnName === 'getAuthStatus' || fnName === 'getAttachmentData' || fnName === 'getArchivedRecords';
+        if (isGet) {
+          var actionMapGet = { getDashboardData: 'dashboard', getAuthStatus: 'authStatus', getEmailsForAlias: 'emails', getAttachmentData: 'attachment', getArchivedRecords: 'archive' };
+          var url = EXTERNAL_API_URL + '?action=' + actionMapGet[fnName] + '&sessionToken=' + encodeURIComponent(state.sessionToken);
+          if (fnName === 'getEmailsForAlias') url += '&label=' + encodeURIComponent(args[0]);
+          if (fnName === 'getAttachmentData') url += '&messageId=' + encodeURIComponent(args[0]) + '&index=' + encodeURIComponent(args[1]);
+          fetch(url)
+            .then(function (r) { return r.json(); })
+            .then(function (res) {
+              if (!res.ok) throw new Error(res.error || 'Request failed');
+              onSuccess(res.data);
+            })
+            .catch(function (err) { onError(err.message); });
+        } else {
+          var payloadMap = {
+            loginOperator: { action: 'login', passcode: args[0] },
+            createAliasBatch: { action: 'createBatch', names: args[0], usePlusFallback: args[1], batchNotes: args[2], ttlHours: args[3] },
+            expireAliasNow: { action: 'expireAlias', alias: args[0] },
+            expireBatchNow: { action: 'expireBatch', batchId: args[0] },
+            extendWindow: { action: 'extendWindow', targetType: args[0], targetValue: args[1], hours: args[2] },
+            replyToEmail: Object.assign({ action: 'replyEmail' }, args[0]),
+            saveBaseAccounts: { action: 'saveBaseAccounts', accounts: args[0] },
+            saveWebhookConfig: { action: 'saveWebhookConfig', config: args[0] },
+            testWebhookAlert: { action: 'testWebhookAlert' },
+            retryFailedWebhooks: { action: 'retryWebhooks' },
+            routeToNamedInboxes: { action: 'runRouter' },
+            cleanupExpiredRecords: { action: 'cleanup', daysOld: args[0], removeEmptyLabels: args[1] }
+          };
+          var body = Object.assign({ sessionToken: state.sessionToken }, payloadMap[fnName]);
+          fetch(EXTERNAL_API_URL, {
+            method: 'POST',
+            headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+            body: JSON.stringify(body)
+          })
+            .then(function (r) { return r.json(); })
+            .then(function (res) {
+              if (!res.ok) throw new Error(res.error || 'Request failed');
+              onSuccess(res.data);
+            })
+            .catch(function (err) { onError(err.message); });
+        }
+      }
+
+      function showToast(msg, isError) {
+        var el = document.getElementById('toast');
+        el.textContent = msg;
+        el.className = isError ? 'toast error' : 'toast';
+        el.style.display = 'block';
+        clearTimeout(el._timer);
+        el._timer = setTimeout(function () { el.style.display = 'none'; }, 3600);
+      }
+
+      function escapeHtml(str) {
+        return String(str || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+      }
+
+      function sanitizeEmailHtml(html) {
+        return String(html || '')
+          .replace(/<script[\s\S]*?>[\s\S]*?<\/script>/gi, '')
+          .replace(/<iframe[\s\S]*?>[\s\S]*?<\/iframe>/gi, '')
+          .replace(/\son\w+\s*=\s*("[^"]*"|'[^']*'|[^\s>]+)/gi, '')
+          .replace(/javascript:/gi, 'blocked:');
+      }
+
+      function extractOtpCodes(text) {
+        var matches = [];
+        var pattern = /(?:code|otp|pin|passcode|verification|token)[^\d\n]{0,24}\b(\d{4,8})\b|\b(\d{4,8})\b[^\d\n]{0,24}(?:code|otp|verification|pin)/gi;
+        var m;
+        while ((m = pattern.exec(String(text || ''))) !== null) {
+          var code = m[1] || m[2];
+          if (code && matches.indexOf(code) === -1) matches.push(code);
+        }
+        return matches;
+      }
+
+      function formatRemaining(expiresIso) {
+        var diff = new Date(expiresIso).getTime() - Date.now();
+        if (isNaN(diff) || diff <= 0) return 'Expired';
+        var totalSec = Math.floor(diff / 1000);
+        var hrs = Math.floor(totalSec / 3600);
+        var mins = Math.floor((totalSec % 3600) / 60);
+        var secs = totalSec % 60;
+        return String(hrs).padStart(2, '0') + 'h ' + String(mins).padStart(2, '0') + 'm ' + String(secs).padStart(2, '0') + 's';
+      }
+
+      function formatTimestamp(iso) {
+        if (!iso) return '-';
+        var d = new Date(iso);
+        if (isNaN(d.getTime())) return iso;
+        return d.toLocaleString(undefined, { month: 'short', day: '2-digit', hour: '2-digit', minute: '2-digit' });
+      }
+
+      function getFilteredRecords() {
+        var q = state.searchQuery.trim().toLowerCase();
+        return state.records.filter(function (row) {
+          if (state.statusFilter !== 'all' && row.status !== state.statusFilter) return false;
+          if (state.batchFilter !== 'all' && row.batchId !== state.batchFilter) return false;
+          if (q) {
+            var match = row.name.toLowerCase().indexOf(q) !== -1 ||
+              row.alias.toLowerCase().indexOf(q) !== -1 ||
+              row.batchId.toLowerCase().indexOf(q) !== -1 ||
+              String(row.notes || '').toLowerCase().indexOf(q) !== -1;
+            if (!match) return false;
+          }
+          return true;
+        });
+      }
+
+      function renderSummary() {
+        document.getElementById('statActiveAliases').textContent = state.summary.activeAliases;
+        document.getElementById('statActiveBatches').textContent = state.summary.activeBatches;
+        document.getElementById('statTotalReceived').textContent = state.summary.totalReceived;
+        document.getElementById('statTotalBlocked').textContent = state.summary.totalBlocked;
+        document.getElementById('statDotPool').textContent =
+          state.summary.dotPoolUsed + ' / ' + state.summary.dotPoolTotal + ' dot combinations (' + (state.baseAccounts.length || 1) + ' accounts)';
+      }
+
+      function renderBatchSelect() {
+        var select = document.getElementById('batchSelect');
+        var current = state.batchFilter;
+        var html = '<option value="all">All Batches</option>';
+        state.batches.forEach(function (b) {
+          html += '<option value="' + escapeHtml(b.batchId) + '">' + escapeHtml(b.batchId) + ' (' + b.totalAliases + ')</option>';
+        });
+        select.innerHTML = html;
+        select.value = current;
+      }
+
+      function getSelectedBatch() {
+        if (state.batchFilter !== 'all') {
+          return state.batches.find(function (b) { return b.batchId === state.batchFilter; });
+        }
+        return state.batches[0] || null;
+      }
+
+      function renderBatchStrip() {
+        var strip = document.getElementById('batchCountdownStrip');
+        var targetBatch = getSelectedBatch();
+        if (!targetBatch) { strip.style.display = 'none'; return; }
+
+        strip.style.display = 'flex';
+        document.getElementById('selectedBatchLabel').textContent = targetBatch.batchId;
+        document.getElementById('selectedBatchCount').textContent = targetBatch.totalAliases;
+        var remaining = formatRemaining(targetBatch.expiresAt);
+        var isActive = targetBatch.activeCount > 0 && remaining !== 'Expired';
+        document.getElementById('selectedBatchTimer').textContent = isActive ? remaining : 'Expired';
+        var badge = document.getElementById('selectedBatchBadge');
+        badge.textContent = isActive ? 'active' : 'expired';
+        badge.className = isActive ? 'badge badge-active' : 'badge badge-expired';
+        document.getElementById('btnExpireBatch').style.display = isActive ? 'inline-block' : 'none';
+      }
+
+      function renderTable() {
+        var tbody = document.getElementById('aliasTableBody');
+        var rows = getFilteredRecords();
+        if (rows.length === 0) {
+          tbody.innerHTML = '<tr><td colspan="8" class="empty-state">No aliases match the current filter.</td></tr>';
+          return;
+        }
+        tbody.innerHTML = rows.map(function (row) {
+          var isExpired = row.status !== 'active' || formatRemaining(row.expiresAt) === 'Expired';
+          var badgeClass = isExpired ? 'badge badge-expired' : 'badge badge-active';
+          var statusText = isExpired ? 'expired' : 'active';
+          var expiryInfo = isExpired ? formatTimestamp(row.expiresAt) : formatTimestamp(row.expiresAt) + ' (' + formatRemaining(row.expiresAt) + ')';
+
+          return '<tr>' +
+            '<td><strong>' + escapeHtml(row.name) + '</strong>' +
+              (row.unreadCount > 0 ? ' <span class="badge badge-active">' + row.unreadCount + ' unread</span>' : '') +
+              '<div style="font-size:11px;color:var(--muted-light);">' + escapeHtml(row.labelName) + (row.notes ? ' · ' + escapeHtml(row.notes) : '') + '</div></td>' +
+            '<td class="mono">' + escapeHtml(row.alias) + '</td>' +
+            '<td class="mono">' + escapeHtml(row.batchId) + '</td>' +
+            '<td><span class="' + badgeClass + '">' + statusText + '</span></td>' +
+            '<td class="mono" style="font-size:12px;">' + escapeHtml(expiryInfo) + '</td>' +
+            '<td class="num-col mono">' + row.emailCount + '</td>' +
+            '<td class="num-col mono">' + row.trashedCount + '</td>' +
+            '<td><div class="row-actions">' +
+              '<button type="button" class="btn-sm" data-action="copy" data-alias="' + escapeHtml(row.alias) + '">Copy</button>' +
+              '<button type="button" class="btn-sm" data-action="inbox" data-label="' + escapeHtml(row.labelName) + '" data-alias="' + escapeHtml(row.alias) + '">Open Inbox</button>' +
+              '<button type="button" class="btn-sm" data-action="extend" data-alias="' + escapeHtml(row.alias) + '">+24h</button>' +
+              (!isExpired ? '<button type="button" class="btn-sm btn-danger" data-action="expire" data-alias="' + escapeHtml(row.alias) + '">Expire</button>' : '') +
+            '</div></td>' +
+          '</tr>';
+        }).join('');
+      }
+
+      function loadDashboard() {
+        callBackend('getDashboardData', [], function (data) {
+          state.summary = data.summary;
+          state.baseAccounts = data.baseAccounts || [];
+          if (data.webhookConfig) state.webhookConfig = data.webhookConfig;
+          state.webhookLogs = data.webhookLogs || [];
+          state.batches = data.batches || [];
+          state.records = data.records || [];
+          document.getElementById('hdrArchiveCount').textContent = state.summary.archivedCount || 0;
+          renderSummary();
+          renderBatchSelect();
+          renderBatchStrip();
+          renderTable();
+        }, function (err) {
+          showToast(err, true);
+        });
+      }
+
+      function checkAuthAndBoot() {
+        callBackend('getAuthStatus', [state.sessionToken], function (auth) {
+          if (auth.required && !auth.authenticated) {
+            document.getElementById('mainApp').style.display = 'none';
+            document.getElementById('headerActions').style.display = 'none';
+            document.getElementById('authGate').style.display = 'block';
+          } else {
+            document.getElementById('authGate').style.display = 'none';
+            document.getElementById('mainApp').style.display = 'block';
+            document.getElementById('headerActions').style.display = 'flex';
+            loadDashboard();
+          }
+        }, function () {
+          // Apps Script native runtime with no external auth barrier
+          loadDashboard();
+        });
+      }
+
+      function openInboxDrawer(labelName, alias) {
+        var backdrop = document.getElementById('readerBackdrop');
+        document.getElementById('drawerTitle').textContent = labelName;
+        document.getElementById('drawerSubtitle').textContent = alias;
+        var body = document.getElementById('drawerBody');
+        body.innerHTML = '<div class="empty-state">Loading emails from Gmail label...</div>';
+        backdrop.classList.add('open');
+
+        callBackend('getEmailsForAlias', [labelName], function (emails) {
+          if (!emails || emails.length === 0) {
+            body.innerHTML = '<div class="empty-state">No emails found in ' + escapeHtml(labelName) + '.</div>';
+            return;
+          }
+          body.innerHTML = emails.map(function (mail, idx) {
+            var otps = extractOtpCodes((mail.subject || '') + '\n' + (mail.body || ''));
+            var otpHtml = otps.length > 0
+              ? '<div class="otp-banner"><span>Detected verification code: <strong class="mono">' + escapeHtml(otps[0]) + '</strong></span><button type="button" class="btn-sm" data-copy-otp="' + escapeHtml(otps[0]) + '">Copy OTP</button></div>'
+              : '';
+            var attHtml = (mail.attachments && mail.attachments.length > 0)
+              ? '<div class="attachment-list"><strong>Attachments:</strong> ' + mail.attachments.map(function (a, aIdx) {
+                  var idxVal = typeof a.index === 'number' ? a.index : aIdx;
+                  return '<button type="button" class="btn-sm" style="margin:4px 6px 0 0;" data-download-att="' + escapeHtml(mail.id) + '" data-att-idx="' + idxVal + '">Download ' + escapeHtml(a.name) + ' (' + Math.max(1, Math.round((a.size || 0) / 1024)) + ' KB)</button>';
+                }).join('') + '</div>'
+              : '';
+
+            return '<div class="email-item" data-email-idx="' + idx + '">' +
+              '<div class="email-subject">' + escapeHtml(mail.subject) + '</div>' +
+              '<div class="email-meta">' +
+                '<div><strong>From:</strong> ' + escapeHtml(mail.from) + '</div>' +
+                '<div><strong>Received:</strong> ' + escapeHtml(formatTimestamp(mail.date)) + '</div>' +
+              '</div>' +
+              otpHtml +
+              '<div style="display:flex; gap:8px; margin-bottom:10px;">' +
+                (mail.htmlBody ? '<button type="button" class="btn-sm" data-toggle-html="' + idx + '">Toggle HTML / Plain</button>' : '') +
+                '<button type="button" class="btn-sm" data-open-reply="' + idx + '">Reply from ' + escapeHtml(alias) + '</button>' +
+              '</div>' +
+              '<div class="email-content" id="plain-' + idx + '">' + escapeHtml(mail.body || mail.snippet) + '</div>' +
+              (mail.htmlBody ? '<iframe class="email-html-frame" id="html-' + idx + '" style="display:none;" sandbox="allow-same-origin" srcdoc="' + escapeHtml(sanitizeEmailHtml(mail.htmlBody)) + '"></iframe>' : '') +
+              attHtml +
+              '<div class="reply-box" id="reply-' + idx + '">' +
+                '<textarea id="reply-body-' + idx + '" style="min-height:90px;" placeholder="Write your reply from ' + escapeHtml(alias) + '..."></textarea>' +
+                '<div style="display:flex; justify-content:flex-end; gap:8px; margin-top:8px;">' +
+                  '<button type="button" class="btn-sm btn-primary" data-send-reply="' + idx + '" data-to="' + escapeHtml(mail.from) + '" data-subject="Re: ' + escapeHtml(mail.subject) + '" data-thread="' + escapeHtml(mail.threadId || '') + '" data-alias="' + escapeHtml(alias) + '">Send Reply</button>' +
+                '</div>' +
+              '</div>' +
+            '</div>';
+          }).join('');
+          loadDashboard();
+        }, function (err) {
+          body.innerHTML = '<div class="empty-state">' + escapeHtml(err) + '</div>';
+        });
+      }
+
+      document.getElementById('loginForm').addEventListener('submit', function (e) {
+        e.preventDefault();
+        var code = document.getElementById('passcodeInput').value;
+        callBackend('loginOperator', [code], function (res) {
+          state.sessionToken = res.sessionToken || '';
+          localStorage.setItem('mentisdrop_session_token', state.sessionToken);
+          checkAuthAndBoot();
+        }, function (err) { showToast(err, true); });
+      });
+
+      document.getElementById('namesInput').addEventListener('input', function (e) {
+        var lines = e.target.value.split(/\r?\n/).filter(function (l) { return l.trim().length > 0; });
+        document.getElementById('lineCounter').textContent = lines.length + ' / 50';
+      });
+
+      document.querySelectorAll('#ttlTabs button').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          document.querySelectorAll('#ttlTabs button').forEach(function (b) { b.classList.remove('active'); });
+          btn.classList.add('active');
+          state.ttlHours = Number(btn.getAttribute('data-ttl')) || 24;
+        });
+      });
+
+      document.getElementById('batchForm').addEventListener('submit', function (e) {
+        e.preventDefault();
+        var raw = document.getElementById('namesInput').value;
+        var plus = document.getElementById('plusFallback').checked;
+        var notes = document.getElementById('batchNotesInput').value;
+        var btn = document.getElementById('btnCreateBatch');
+        btn.disabled = true;
+        btn.textContent = 'Creating Batch...';
+
+        callBackend('createAliasBatch', [raw, plus, notes, state.ttlHours], function (res) {
+          btn.disabled = false;
+          btn.textContent = 'Generate Batch';
+          document.getElementById('namesInput').value = '';
+          document.getElementById('batchNotesInput').value = '';
+          document.getElementById('lineCounter').textContent = '0 / 50';
+          state.batchFilter = res.batchId;
+          showToast('Created batch ' + res.batchId + ' (' + res.count + ' aliases, ' + state.ttlHours + 'h TTL).');
+          loadDashboard();
+        }, function (err) {
+          btn.disabled = false;
+          btn.textContent = 'Generate Batch';
+          showToast(err, true);
+        });
+      });
+
+      document.getElementById('searchInput').addEventListener('input', function (e) { state.searchQuery = e.target.value; renderTable(); });
+      document.querySelectorAll('.filter-tabs button').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          document.querySelectorAll('.filter-tabs button').forEach(function (b) { b.classList.remove('active'); });
+          btn.classList.add('active');
+          state.statusFilter = btn.getAttribute('data-status');
+          renderTable();
+        });
+      });
+      document.getElementById('batchSelect').addEventListener('change', function (e) { state.batchFilter = e.target.value; renderBatchStrip(); renderTable(); });
+
+      document.getElementById('aliasTableBody').addEventListener('click', function (e) {
+        var btn = e.target.closest('button[data-action]');
+        if (!btn) return;
+        var action = btn.getAttribute('data-action');
+        var alias = btn.getAttribute('data-alias');
+        if (action === 'copy') {
+          navigator.clipboard.writeText(alias).then(function () { showToast('Copied ' + alias); });
+        } else if (action === 'inbox') {
+          openInboxDrawer(btn.getAttribute('data-label'), alias);
+        } else if (action === 'expire') {
+          callBackend('expireAliasNow', [alias], function () { showToast('Expired ' + alias); loadDashboard(); }, function (err) { showToast(err, true); });
+        } else if (action === 'extend') {
+          callBackend('extendWindow', ['alias', alias, 24], function () { showToast('Extended ' + alias + ' by 24h'); loadDashboard(); }, function (err) { showToast(err, true); });
+        }
+      });
+
+      document.getElementById('drawerBody').addEventListener('click', function (e) {
+        var attBtn = e.target.closest('button[data-download-att]');
+        if (attBtn) {
+          var msgId = attBtn.getAttribute('data-download-att');
+          var attIdx = Number(attBtn.getAttribute('data-att-idx')) || 0;
+          attBtn.disabled = true;
+          callBackend('getAttachmentData', [msgId, attIdx], function (file) {
+            attBtn.disabled = false;
+            var bin = atob(file.base64);
+            var bytes = new Uint8Array(bin.length);
+            for (var b = 0; b < bin.length; b++) bytes[b] = bin.charCodeAt(b);
+            var blob = new Blob([bytes], { type: file.contentType || 'application/octet-stream' });
+            var url = URL.createObjectURL(blob);
+            var a = document.createElement('a');
+            a.href = url;
+            a.download = file.name || 'attachment';
+            a.click();
+            URL.revokeObjectURL(url);
+          }, function (err) {
+            attBtn.disabled = false;
+            showToast(err, true);
+          });
+          return;
+        }
+        var otpBtn = e.target.closest('button[data-copy-otp]');
+        if (otpBtn) {
+          navigator.clipboard.writeText(otpBtn.getAttribute('data-copy-otp'));
+          showToast('OTP code copied.');
+          return;
+        }
+        var htmlBtn = e.target.closest('button[data-toggle-html]');
+        if (htmlBtn) {
+          var idx = htmlBtn.getAttribute('data-toggle-html');
+          var plain = document.getElementById('plain-' + idx);
+          var frame = document.getElementById('html-' + idx);
+          if (frame.style.display === 'none') {
+            frame.style.display = 'block';
+            plain.style.display = 'none';
+          } else {
+            frame.style.display = 'none';
+            plain.style.display = 'block';
+          }
+          return;
+        }
+        var openReply = e.target.closest('button[data-open-reply]');
+        if (openReply) {
+          var rIdx = openReply.getAttribute('data-open-reply');
+          document.getElementById('reply-' + rIdx).classList.toggle('open');
+          return;
+        }
+        var sendReply = e.target.closest('button[data-send-reply]');
+        if (sendReply) {
+          var sIdx = sendReply.getAttribute('data-send-reply');
+          var replyBody = document.getElementById('reply-body-' + sIdx).value;
+          sendReply.disabled = true;
+          callBackend('replyToEmail', [{
+            threadId: sendReply.getAttribute('data-thread'),
+            alias: sendReply.getAttribute('data-alias'),
+            to: sendReply.getAttribute('data-to'),
+            subject: sendReply.getAttribute('data-subject'),
+            body: replyBody
+          }], function (res) {
+            sendReply.disabled = false;
+            document.getElementById('reply-' + sIdx).classList.remove('open');
+            showToast(res.warning || 'Reply sent.');
+          }, function (err) {
+            sendReply.disabled = false;
+            showToast(err, true);
+          });
+        }
+      });
+
+      document.getElementById('btnExtendBatch').addEventListener('click', function () {
+        var b = getSelectedBatch();
+        if (!b) return;
+        callBackend('extendWindow', ['batch', b.batchId, 24], function () {
+          showToast('Extended batch ' + b.batchId + ' by 24h.');
+          loadDashboard();
+        }, function (err) { showToast(err, true); });
+      });
+
+      document.getElementById('btnExpireBatch').addEventListener('click', function () {
+        var b = getSelectedBatch();
+        if (!b) return;
+        callBackend('expireBatchNow', [b.batchId], function () {
+          showToast('Expired batch ' + b.batchId + '.');
+          loadDashboard();
+        }, function (err) { showToast(err, true); });
+      });
+
+      document.getElementById('btnPoolModal').addEventListener('click', function () {
+        document.getElementById('poolAccountsInput').value = (state.baseAccounts || []).map(function (a) { return a.email; }).join('\n') || 'sh.hussain@gmail.com';
+        document.getElementById('poolBackdrop').classList.add('open');
+      });
+      document.getElementById('btnClosePool').addEventListener('click', function () {
+        document.getElementById('poolBackdrop').classList.remove('open');
+      });
+      document.getElementById('btnSavePool').addEventListener('click', function () {
+        var lines = document.getElementById('poolAccountsInput').value.split(/\r?\n/).map(function (s) { return s.trim(); }).filter(Boolean);
+        callBackend('saveBaseAccounts', [lines], function () {
+          document.getElementById('poolBackdrop').classList.remove('open');
+          showToast('Updated base Gmail accounts pool.');
+          loadDashboard();
+        }, function (err) { showToast(err, true); });
+      });
+
+      function syncWebhookModalFields() {
+        var p = document.getElementById('whProvider').value;
+        document.getElementById('whSlackFields').style.display = p === 'slack' ? 'block' : 'none';
+        document.getElementById('whTelegramFields').style.display = p === 'telegram' ? 'block' : 'none';
+      }
+      function renderWebhookLogs() {
+        var list = document.getElementById('webhookLogList');
+        var logs = state.webhookLogs || [];
+        if (logs.length === 0) {
+          list.innerHTML = 'No webhook deliveries recorded yet.';
+          return;
+        }
+        list.innerHTML = logs.slice(0, 10).map(function (l) {
+          return '<div style="padding:6px 0; border-bottom:1px solid var(--border); display:flex; justify-content:space-between; gap:8px;">' +
+            '<span><strong class="mono">' + escapeHtml(l.status) + '</strong> · ' + escapeHtml(l.provider) + ' · ' + escapeHtml(l.alias) + (l.error ? ' (' + escapeHtml(l.error) + ')' : '') + '</span>' +
+            '<span class="mono">' + escapeHtml(formatTimestamp(l.timestamp)) + '</span>' +
+          '</div>';
+        }).join('');
+      }
+      document.getElementById('whProvider').addEventListener('change', syncWebhookModalFields);
+      document.getElementById('btnWebhookModal').addEventListener('click', function () {
+        var cfg = state.webhookConfig || {};
+        document.getElementById('whEnabled').checked = Boolean(cfg.enabled);
+        document.getElementById('whProvider').value = cfg.provider === 'telegram' ? 'telegram' : 'slack';
+        document.getElementById('whSlackUrl').value = cfg.slackWebhookUrl || '';
+        document.getElementById('whTgToken').value = cfg.telegramBotToken || '';
+        document.getElementById('whTgChat').value = cfg.telegramChatId || '';
+        document.getElementById('whAlertRouted').checked = cfg.alertOnRouted !== false;
+        document.getElementById('whAlertBlocked').checked = Boolean(cfg.alertOnBlocked);
+        syncWebhookModalFields();
+        renderWebhookLogs();
+        document.getElementById('webhookBackdrop').classList.add('open');
+      });
+      document.getElementById('btnCloseWebhook').addEventListener('click', function () {
+        document.getElementById('webhookBackdrop').classList.remove('open');
+      });
+      function collectWebhookForm() {
+        return {
+          enabled: document.getElementById('whEnabled').checked,
+          provider: document.getElementById('whProvider').value,
+          slackWebhookUrl: document.getElementById('whSlackUrl').value.trim(),
+          telegramBotToken: document.getElementById('whTgToken').value.trim(),
+          telegramChatId: document.getElementById('whTgChat').value.trim(),
+          alertOnRouted: document.getElementById('whAlertRouted').checked,
+          alertOnBlocked: document.getElementById('whAlertBlocked').checked
+        };
+      }
+      document.getElementById('btnSaveWebhook').addEventListener('click', function () {
+        var nextCfg = collectWebhookForm();
+        callBackend('saveWebhookConfig', [nextCfg], function (saved) {
+          state.webhookConfig = saved;
+          document.getElementById('webhookBackdrop').classList.remove('open');
+          showToast('Webhook alert settings saved.');
+        }, function (err) { showToast(err, true); });
+      });
+      document.getElementById('btnTestWebhook').addEventListener('click', function () {
+        var nextCfg = collectWebhookForm();
+        callBackend('saveWebhookConfig', [nextCfg], function (saved) {
+          state.webhookConfig = saved;
+          callBackend('testWebhookAlert', [], function (res) {
+            showToast('Sent test alert to ' + res.provider + '.');
+            loadDashboard();
+          }, function (err) { showToast(err, true); loadDashboard(); });
+        }, function (err) { showToast(err, true); });
+      });
+      document.getElementById('btnRetryWebhooks').addEventListener('click', function () {
+        callBackend('retryFailedWebhooks', [], function (res) {
+          state.webhookLogs = res.logs || [];
+          renderWebhookLogs();
+          showToast('Retried ' + res.retried + ' failed webhook(s); ' + res.succeeded + ' succeeded.');
+        }, function (err) { showToast(err, true); });
+      });
+
+      function renderMergePreview() {
+        var tpl = document.getElementById('mergeTemplateInput').value;
+        var rows = getFilteredRecords();
+        var list = document.getElementById('mergePreviewList');
+        if (rows.length === 0) { list.innerHTML = 'No aliases in current filter.'; return ''; }
+        var msgs = rows.map(function (r) {
+          return tpl
+            .replace(/\{Name\}/g, r.name)
+            .replace(/\{Alias\}/g, r.alias)
+            .replace(/\{BatchId\}/g, r.batchId)
+            .replace(/\{ExpiresAt\}/g, formatTimestamp(r.expiresAt))
+            .replace(/\{Notes\}/g, r.notes || '-');
+        });
+        list.innerHTML = msgs.map(function (m) {
+          return '<div style="padding:6px 0; border-bottom:1px solid var(--border);">' + escapeHtml(m) + '</div>';
+        }).join('');
+        return msgs.join('\n\n');
+      }
+      document.getElementById('btnMailMerge').addEventListener('click', function () {
+        renderMergePreview();
+        document.getElementById('mergeBackdrop').classList.add('open');
+      });
+      document.getElementById('mergeTemplateInput').addEventListener('input', renderMergePreview);
+      document.getElementById('btnCloseMerge').addEventListener('click', function () {
+        document.getElementById('mergeBackdrop').classList.remove('open');
+      });
+      document.getElementById('btnCopyMerge').addEventListener('click', function () {
+        var text = renderMergePreview();
+        if (!text) return;
+        navigator.clipboard.writeText(text).then(function () {
+          showToast('Copied formatted mail-merge messages.');
+        });
+      });
+
+      document.getElementById('btnArchiveModal').addEventListener('click', function () {
+        document.getElementById('archiveBackdrop').classList.add('open');
+        var tbody = document.getElementById('archiveTableBody');
+        tbody.innerHTML = '<tr><td colspan="6" class="empty-state">Loading Archive sheet...</td></tr>';
+        callBackend('getArchivedRecords', [], function (rows) {
+          if (!rows || rows.length === 0) {
+            tbody.innerHTML = '<tr><td colspan="6" class="empty-state">No archived records yet.</td></tr>';
+            return;
+          }
+          tbody.innerHTML = rows.map(function (r) {
+            return '<tr><td>' + escapeHtml(r.name) + '</td><td class="mono">' + escapeHtml(r.alias) + '</td><td class="mono">' + escapeHtml(r.batchId) + '</td><td class="num-col mono">' + r.emailCount + '</td><td class="num-col mono">' + r.trashedCount + '</td><td class="mono">' + escapeHtml(formatTimestamp(r.archivedAt)) + '</td></tr>';
+          }).join('');
+        }, function (err) {
+          tbody.innerHTML = '<tr><td colspan="6" class="empty-state">' + escapeHtml(err) + '</td></tr>';
+        });
+      });
+      document.getElementById('btnCloseArchive').addEventListener('click', function () {
+        document.getElementById('archiveBackdrop').classList.remove('open');
+      });
+
+      document.getElementById('btnCopyAll').addEventListener('click', function () {
+        var rows = getFilteredRecords();
+        if (rows.length === 0) return showToast('No aliases to copy.', true);
+        navigator.clipboard.writeText(rows.map(function (r) { return r.name + '\t' + r.alias; }).join('\n')).then(function () {
+          showToast('Copied ' + rows.length + ' aliases.');
+        });
+      });
+
+      document.getElementById('btnExportCsv').addEventListener('click', function () {
+        var rows = getFilteredRecords();
+        if (rows.length === 0) return showToast('No records to export.', true);
+        var headers = ['Name', 'Alias', 'LabelName', 'BatchId', 'Status', 'CreatedAt', 'ExpiresAt', 'EmailCount', 'TrashedCount', 'Notes'];
+        var csv = [headers.join(',')].concat(rows.map(function (r) {
+          return [r.name, r.alias, r.labelName, r.batchId, r.status, r.createdAt, r.expiresAt, r.emailCount, r.trashedCount, r.notes || '']
+            .map(function (v) { return '"' + String(v).replace(/"/g, '""') + '"'; }).join(',');
+        })).join('\n');
+        var blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+        var url = URL.createObjectURL(blob);
+        var a = document.createElement('a');
+        a.href = url;
+        a.download = 'mentisdrop-' + (state.batchFilter !== 'all' ? state.batchFilter : 'all') + '.csv';
+        a.click();
+        URL.revokeObjectURL(url);
+      });
+
+      document.getElementById('btnRunRouter').addEventListener('click', function () {
+        callBackend('routeToNamedInboxes', [], function (res) {
+          showToast('Routed: ' + (res.routed || 0) + ', Trashed: ' + (res.trashed || 0));
+          loadDashboard();
+        }, function (err) { showToast(err, true); });
+      });
+
+      document.getElementById('btnCleanup').addEventListener('click', function () {
+        callBackend('cleanupExpiredRecords', [7, true], function (res) {
+          showToast('Archived ' + (res.archivedRows || res.removedRows || 0) + ' rows and removed ' + (res.removedLabels || 0) + ' empty labels.');
+          loadDashboard();
+        }, function (err) { showToast(err, true); });
+      });
+
+      document.getElementById('btnRefresh').addEventListener('click', loadDashboard);
+      document.getElementById('btnCloseDrawer').addEventListener('click', function () {
+        document.getElementById('readerBackdrop').classList.remove('open');
+      });
+
+      setInterval(function () {
+        if (state.records.length > 0) { renderBatchStrip(); renderTable(); }
+      }, 1000);
+
+      // 30-second live auto-poll
+      setInterval(function () {
+        if (document.getElementById('mainApp').style.display !== 'none') {
+          loadDashboard();
+        }
+      }, 30000);
+
+      checkAuthAndBoot();
+    })();
+  </script>
+</body>
+</html>

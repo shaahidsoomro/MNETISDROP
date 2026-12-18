@@ -1,0 +1,6 @@
+{
+  "name": "MentisDrop",
+  "description": "Temporary named email aliases. Zero inbox clutter. Built by MENTISERA on the 100% Google Stack.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
